@@ -1,0 +1,16 @@
+.formContainer { background: var(--white-color); padding: 0; border-radius: 12px; box-shadow: var(--box-shadow); width: 100%; overflow: hidden; position: relative; }
+.formHeader { background-color: var(--secondary-color); color: var(--white-color); padding: 1rem 1.5rem; text-align: center; }
+.formHeader h3 { color: var(--white-color); margin-bottom: 0.25rem; font-size: 1.3rem; }
+.formHeader p { color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+.progressBar { background: var(--border-color); height: 8px; width: 100%; overflow: hidden; }
+.progress { background: var(--accent-color); height: 100%; transition: width 0.4s ease-in-out; }
+.formStepsWrapper { display: flex; transition: transform 0.4s ease-in-out; }
+.stepContent { min-width: 100%; box-sizing: border-box; padding: 1.5rem; }
+.stepContent label { display: block; text-align: left; font-weight: 600; margin-bottom: 0.5rem; }
+.stepContent input { width: 100%; padding: 12px; margin-bottom: 4px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 16px; -webkit-appearance: none; }
+.error { color: #e74c3c; font-size: 0.85rem; display: block; text-align: left; min-height: 1.2rem; }
+.buttons { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.btnBack { background: var(--border-color); color: var(--text-color); padding: 14px 28px; border-radius: 8px; cursor: pointer; border: none; font-weight: 600; font-size: 1rem; }
+.loadingOverlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(4px); z-index: 10; display: flex; justify-content: center; align-items: center; border-radius: 12px; }
+.submissionFeedback { text-align: center; padding: 3rem 1.5rem; }
+.submissionFeedback h3 { color: var(--accent-color); }

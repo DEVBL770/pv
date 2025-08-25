@@ -1,0 +1,7 @@
+.benefits { background-color: var(--background-light); }
+.benefitsGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 4rem; }
+.benefitCard { background: var(--white-color); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border-color); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.benefitCard:hover { transform: translateY(-5px); box-shadow: var(--box-shadow); }
+.iconWrapper { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1.5rem; }
+.benefitCard h3 { margin-bottom: 1rem; }
+@media (max-width: 768px) { .benefitsGrid { grid-template-columns: 1fr; } }

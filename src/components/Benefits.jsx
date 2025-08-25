@@ -1,0 +1,6 @@
+import React from 'react';
+import styles from './Benefits.module.css';
+import { FaEuroSign, FaLeaf, FaHome, FaBolt } from 'react-icons/fa';
+const benefits = [ { icon: <FaEuroSign />, title: 'Factures Réduites', description: 'Diminuez jusqu\'à 70% vos factures et revendez votre surplus de production.' }, { icon: <FaHome />, title: 'Valorisation du Bien', description: 'Une maison équipée de panneaux solaires se vend plus cher et plus vite.' }, { icon: <FaLeaf />, title: 'Geste Pour la Planète', description: 'Produisez une énergie 100% verte, sans émission de CO2.' }, { icon: <FaBolt />, title: 'Autonomie Énergétique', description: 'Soyez moins dépendant des augmentations du prix de l\'électricité.' } ];
+const Benefits = () => ( <section id="benefits" className={styles.benefits}> <div className="container"> <h2 data-aos="fade-up">Un investissement intelligent et durable</h2> <div className={styles.benefitsGrid}> {benefits.map((benefit, index) => ( <div key={index} className={styles.benefitCard} data-aos="fade-up" data-aos-delay={index * 100}> <div className={styles.iconWrapper}>{benefit.icon}</div> <h3>{benefit.title}</h3> <p>{benefit.description}</p> </div> ))} </div> </div> </section> );
+export default Benefits;

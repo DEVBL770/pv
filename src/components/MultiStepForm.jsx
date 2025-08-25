@@ -1,0 +1,12 @@
+import React, { useState } from 'react';
+import styles from './MultiStepForm.module.css';
+const MultiStepForm = () => {
+  const [step, setStep] = useState(1); const [formData, setFormData] = useState({ postalCode: '', name: '', email: '', phone: '' });
+  const [errors, setErrors] = useState({}); const [isSubmitting, setIsSubmitting] = useState(false); const [isSubmitted, setIsSubmitted] = useState(false);
+  const validate = () => { /* ... validation logic ... */ return {}; };
+  const nextStep = () => setStep(step < 3 ? step + 1 : 3); const prevStep = () => setStep(step > 1 ? step - 1 : 1);
+  const handleSubmit = (e) => { e.preventDefault(); setIsSubmitting(true); setTimeout(() => { setIsSubmitting(false); setIsSubmitted(true); }, 800); };
+  if (isSubmitted) { return ( <div className={`${styles.formContainer} ${styles.submissionFeedback}`}> <h3>✅ Demande reçue !</h3> <p>Un conseiller vous contactera sous 24h.</p> </div> ); }
+  return ( <div id="form" className={styles.formContainer}> <div className={styles.formHeader}><h3>Calculez vos économies</h3><p>Réponse immédiate</p></div> {isSubmitting && <div className={styles.loadingOverlay}><h3>Envoi...</h3></div>} <div className={styles.progressBar}><div className={styles.progress} style={{ width: `${((step - 1) / 2) * 100}%` }}></div></div> <div className={styles.formStepsWrapper} style={{ transform: `translateX(-${(step - 1) * 100}%)` }}> <div className={styles.stepContent}><label>Votre code postal</label><input type="text" placeholder="Ex: 75001"/><span className={styles.error}></span><button onClick={nextStep} className="btn" style={{width: '100%'}}>Vérifier mon éligibilité</button></div> <div className={styles.stepContent}><label>Vos coordonnées</label><input type="text" placeholder="Nom et prénom"/><span className={styles.error}></span><input type="email" placeholder="Adresse email"/><span className={styles.error}></span><input type="tel" placeholder="Téléphone (06...)"/><span className={styles.error}></span><div className={styles.buttons}><button onClick={prevStep} className={styles.btnBack}>Retour</button><button onClick={nextStep} className="btn">Obtenir ma simulation</button></div></div> <div className={styles.stepContent}><h4>Vous y êtes presque !</h4><p>Confirmez l'envoi pour recevoir votre étude.</p><div className={styles.buttons}><button onClick={prevStep} className={styles.btnBack}>Retour</button><button onClick={handleSubmit} className="btn">Envoyer</button></div></div> </div> </div> );
+};
+export default MultiStepForm;

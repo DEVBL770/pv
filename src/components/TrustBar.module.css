@@ -1,0 +1,4 @@
+.trustBar { background-color: var(--background-light); padding: 3rem 0; }
+.title { text-align: center; color: #94a3b8; font-weight: 600; margin-bottom: 2rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+.logosContainer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4rem; }
+.logosContainer span { font-weight: 700; color: #94a3b8; font-size: 1.1rem; }
